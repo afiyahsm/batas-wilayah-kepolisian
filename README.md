@@ -8,7 +8,7 @@ Batas wilayah Polda, Polres, dan Polsek untuk dashboard **PETA KRIMINALITAS** (v
 
 | Berkas | Fitur | Ukuran | Kunci pencocokan |
 |---|---|---|---|
-| `polda.json` | 38 | 7,4 MB | `GID_1` = kode satker Polda |
+| `polda.json` | 36 | 7,3 MB | `GID_1` = kode satker Polda |
 | `polres.json` | 511 | 12,8 MB | `GID_2` = kode satker Polres |
 | `polsek.json` | 5.365 | 21,8 MB | `GID_3` = kode satker Polsek |
 
@@ -19,7 +19,7 @@ serta `KODE_SATUAN` dan `NAMA_SATUAN` sesuai master resmi.
 
 | Berkas | Fitur | Ukuran |
 |---|---|---|
-| `Lampiran_B_Polda.geojson` | 36 | 7,2 MB |
+| `Lampiran_B_Polda.geojson` | 36 | 7,3 MB |
 | `Lampiran_B_Polres.geojson` | 511 | 12,9 MB |
 | `Lampiran_B_Polsek.geojson` | 5.365 | 22,7 MB |
 
@@ -77,16 +77,33 @@ adalah induk di master.
 
 ## Pemekaran Polda Papua
 
-Wilayah Papua sudah dipecah menjadi enam Polda:
+Di tanah Papua, `polda.json` memuat empat Polda:
 
 | Kode | Polda |
 |---|---|
-| `060.01.32` | Papua |
+| `060.01.32` | Papua, termasuk wilayah Papua Selatan dan Papua Pegunungan |
 | `060.01.33` | Papua Barat |
 | `060.01.36` | Papua Barat Daya |
 | `060.01.37` | Papua Tengah |
-| `060.01.38` | Papua Selatan |
-| `060.01.39` | Papua Pegunungan |
+
+Polda Papua Selatan (`060.01.38`) dan Polda Papua Pegunungan (`060.01.39`) masih dalam
+pembentukan. Master kode satuan resmi (36 Polda) dan data perkara masih mencatat wilayah
+keduanya di bawah Polda Papua, jadi sejak 31 Oktober 2026 poligon keduanya disatukan ke
+Polda Papua, di `polda.json` maupun `Lampiran_B_Polda.geojson`. Sebelumnya, di `polda.json`
+keduanya berdiri sendiri dan tampil kosong di peta karena tidak ada data berkode itu; di
+`Lampiran_B_Polda.geojson` wilayahnya malah tidak tercakup Polda mana pun. Tumpang tindih
+sekitar 350 km² antara poligon Papua dan Papua Pegunungan ikut lebur.
+
+Poligon terpisah keduanya tetap tersimpan di riwayat repo (`git show 91d4807:polda.json`).
+Ambil kembali dari sana begitu kedua Polda itu definitif dan datanya memakai kode sendiri.
+
+Di `polres.json` dan `polsek.json`, Polres dan Polsek di wilayah itu masih ber-`GID_1`
+`060.01.38` atau `060.01.39` sebagai penanda wilayah. Pencocokan di kedua tingkat itu memakai
+`GID_2` dan `GID_3`, jadi tidak terpengaruh.
+
+Tiga celah seluas sekitar 745 km² di utara Wamena tidak tercakup poligon mana pun, baik di
+tingkat Polda, Polres, maupun Polsek. Celah itu sudah ada sejak data dasar, bukan akibat
+penyatuan.
 
 **Catatan:** untuk sebagian Polres di wilayah pemekaran, `GID_1` (Polda) sengaja berbeda
 dari awalan `GID_2`-nya — misalnya Polres Nabire berkode `060.01.32.15` tetapi induknya
