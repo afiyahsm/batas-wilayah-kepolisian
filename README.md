@@ -50,7 +50,7 @@ Cocokkan data lewat kode satuan, bukan lewat nama, karena ejaan nama wilayah bis
 
 ## Catatan data
 
-- **Tanah Papua.** `polda.json` memuat empat Polda: Papua (`060.01.32`), Papua Barat (`060.01.33`), Papua Barat Daya (`060.01.36`), dan Papua Tengah (`060.01.37`). Wilayah Papua Selatan dan Papua Pegunungan digabungkan ke Polda Papua sejak 31 Oktober 2026. Poligon terpisahnya tersimpan di riwayat repo (`git show 91d4807:polda.json`).
+- **Tanah Papua.** `polda.json` memuat empat Polda: Papua (`060.01.32`), Papua Barat (`060.01.33`), Papua Barat Daya (`060.01.36`), dan Papua Tengah (`060.01.37`). Wilayah Papua Selatan dan Papua Pegunungan digabungkan ke Polda Papua sejak 31 Oktober 2026. Poligon terpisahnya tersimpan di riwayat repo (`git show fa47094:polda.json`).
 - **Kode induk.** Pada sebagian satuan di `polres.json` dan `polsek.json`, terutama di Tanah Papua, `GID_1` berbeda dari awalan `GID_2` atau `GID_3`. Pakai `GID_2` sebagai kunci tingkat Polres dan `GID_3` untuk tingkat Polsek.
 - **Kawasan pelabuhan dan bandara.** Satuan yang bertugas di kawasan memakai batas kawasannya, yang dipisahkan dari wilayah Polsek di sekitarnya.
 - **Celah.** Sekitar 745 km² di utara Wamena belum tercakup poligon mana pun.
